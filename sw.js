@@ -3,7 +3,7 @@
    Pages: network first, so an online visitor always gets the newest copy, with
    the cached copy (or the 404 page) when there is no connection.
    Everything else is versioned (?v=) or never changes: cache first. */
-const CACHE = "marlowby-v59";
+const CACHE = "marlowby-v65";
 const PRECACHE = [
   "./",
   "404.html",
@@ -22,13 +22,19 @@ const PRECACHE = [
   "city-savannah.html",
   "city-tucson.html",
   "credits.html",
-  "css/home.css?v=59",
-  "css/pages.css?v=59",
-  "css/styles.css?v=59",
-  "css/type.css?v=59",
+  "css/home.css?v=65",
+  "css/pages.css?v=65",
+  "css/styles.css?v=65",
+  "css/type.css?v=65",
   "faq.html",
   "how-it-works.html",
   "img/apple-touch-icon.png",
+  "img/items/candle.webp?v=65",
+  "img/items/coaster.webp?v=65",
+  "img/items/grits.webp?v=65",
+  "img/items/map.webp?v=65",
+  "img/items/praline.webp?v=65",
+  "img/items/sauce.webp?v=65",
   "img/mark.svg",
   "img/shots/city-01.webp",
   "img/shots/city-02.webp",
@@ -57,9 +63,10 @@ const PRECACHE = [
   "join.html?plan=Neighborhood&amp;gift=1",
   "join.html?plan=Postcard",
   "join.html?plan=Postcard&amp;gift=1",
-  "js/main.js?v=59",
-  "js/scene.js?v=59",
-  "js/skylines.js?v=59",
+  "js/carousel.js?v=65",
+  "js/main.js?v=65",
+  "js/scene.js?v=65",
+  "js/skylines.js?v=65",
   "manifest.webmanifest",
   "plans.html",
   "search-index.json",

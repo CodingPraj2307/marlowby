@@ -2,7 +2,7 @@
 import sys, pathlib, html as H
 
 OUT = pathlib.Path(sys.argv[1])
-VER = "59"  # bump to make browsers reload css/js
+VER = "65"  # bump to make browsers reload css/js
 
 # ------------------------------------------------------------------ helpers
 PIN = ('<svg class="wm-o" viewBox="0 0 50 64" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" '
@@ -111,6 +111,8 @@ MOTION_JS = '''
   <script src="vendor/js/gsap.min.js"></script>
   <script src="vendor/js/ScrollTrigger.min.js"></script>
   <script src="vendor/js/lenis.min.js"></script>'''
+CAROUSEL_JS = '''\n  <script src="js/carousel.js?v={VER}" defer></script>'''
+
 THREE_JS = '''
   <script defer src="vendor/js/three.min.js"></script>
   <script defer src="vendor/js/RoundedBoxGeometry.js"></script>
@@ -184,7 +186,7 @@ def page(filename, title, desc, body, extra_css="", three=False, seo="", robots=
 {body}
   </main>
 {FOOTER}{MOTION_JS}
-  <script src="js/main.js?v={VER}"></script>{THREE_JS if (three and any(m in body for m in ('class="gl-zone"', 'class="open-zone"', 'data-shot='))) else ""}
+  <script src="js/main.js?v={VER}"></script>{CAROUSEL_JS if "data-belt" in body else ""}{THREE_JS if (three and any(m in body for m in ('class="gl-zone"', 'class="open-zone"', 'data-shot='))) else ""}
 </body>
 </html>
 '''
@@ -359,21 +361,30 @@ BOX_ITEMS = [
  ("map", "Walking map of the squares", "Drawn for Marlowby", "In every box"),
 ]
 
-def box_item(i, key, name, maker, cat, h="h3"):
-    return f'''          <li class="bx-item" style="--i:{i}">
-            <div class="bx-art">
-              <svg viewBox="0 0 120 120" role="img" aria-label="{H.escape(name)}">
+def box_item(i, key, name, maker, cat, h="h3", media="svg"):
+    """One item card. `media="photo"` uses the studio render from
+    tools/render-items.py; `svg` uses the flat drawing, which is what the small
+    cards on How it works still use."""
+    if media == "photo":
+        art = f'''<img src="img/items/{key}.webp?v={{VER}}" width="768" height="1080"
+                   loading="lazy" decoding="async"
+                   alt="{H.escape(name)} from {H.escape(maker)}">'''
+    else:
+        art = f'''<svg viewBox="0 0 120 120" role="img" aria-label="{H.escape(name)}">
                 <g fill="none" stroke="#14234F" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
                   {ITEM_SVG[key]}
                 </g>
-              </svg>
+              </svg>'''
+    return f'''          <li class="bx-item" style="--i:{i}">
+            <div class="bx-art">
+              {art}
             </div>
             <p class="bx-cat">{cat}</p>
             <{h} class="bx-name">{name}</{h}>
             <p class="bx-maker">{maker}</p>
           </li>'''
 
-BOX_GRID = "\n".join(box_item(n, *it) for n, it in enumerate(BOX_ITEMS))
+BOX_GRID = "\n".join(box_item(n, *it, media="photo") for n, it in enumerate(BOX_ITEMS))
 
 # How it works: Box No. 01 (Savannah) as the example under each part of the box
 def sav_example(items):
@@ -523,7 +534,7 @@ home = f'''    <div class="gl-zone">
           </div>
           <p class="lead" data-rise>Six things from six Savannah businesses, plus the field guide and a map. Every maker is paid up front and named on a card in the box.</p>
         </div>
-        <ul class="bx-grid" data-rise-group>
+        <ul class="bx-grid" data-rise-group data-belt>
 {BOX_GRID}
         </ul>
         <p class="bx-note note-small"><a class="link" href="city-savannah.html">Meet the Savannah makers and open the box</a>. Makers and products shown are illustrative for this concept site; see <a class="link" href="credits.html">works cited</a>.</p>
@@ -1414,6 +1425,7 @@ WORKS = [
   "“Find sites similar to Marlowby, take their best ideas and fix their worst habits where Marlowby has them” prompt. " + CC.format(v="Claude Opus 5.5", d="25 Nov. 2026"),
   "“Rate the site against the official rubric, fix what is lacking and find ways to exceed it” prompt. " + CC.format(v="Claude Opus 5.5", d="25 Nov. 2026"),
   "“Execute everything needed to take the site above and beyond the rubric” prompt. " + CC.format(v="Claude Opus 5.5", d="26 Nov. 2026"),
+  "“Build 3D models of the items in the box and show them in a curved, draggable card carousel” prompt. " + CC.format(v="Claude Opus 5", d="7 Dec. 2026"),
   # design and market research
   "<em>Atlas Coffee Club</em>, atlascoffeeclub.com. Accessed 25 Nov. 2026.",
   "<em>Bella Kitchenware</em>, bellakitchenware.com. Accessed 7 Nov. 2026.",
@@ -1445,6 +1457,7 @@ SELF = [
   "“Marlowby Logo.” Self-created digital design, redrawn as SVG. 2026.",
   "“Social Sharing Card.” Self-created digital image. 25 Nov. 2026.",
   "“What’s Inside Illustrations.” Self-created SVG illustrations, with AI assistance as cited. 15 Nov. 2026.",
+  "“What’s Inside Item Renders.” Self-created 3D models of the six Savannah items, modelled procedurally and rendered in Blender by <em>tools/render-items.py</em>, with AI assistance as cited. 7 Dec. 2026.",
 ]
 
 import re as _wre

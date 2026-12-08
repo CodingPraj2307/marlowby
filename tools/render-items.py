@@ -183,9 +183,16 @@ def studio(focus=3.9, height=0.74, lens=70, fstop=5.0, distance=3.85):
     m, b = material('sweep', (0.86, 0.845, 0.815), 0.6)
     socket(b, ['Specular IOR Level', 'Specular'], 0.22)
     sweep.data.materials.append(m)
-    # Catch the contact shadow but stay out of the picture, so each item comes
-    # out on transparency and drops straight onto the card background.
-    sweep.is_shadow_catcher = True
+    # Keep the sweep out of the picture entirely. As a shadow catcher it wrote
+    # the whole lit floor into the alpha, which showed on the cards as a grey
+    # slab with a hard edge rather than a shadow. Hidden from the camera it
+    # still bounces light into the object, and tools/frame-items.mjs adds a
+    # contact shadow afterwards, sized to the object.
+    sweep.visible_camera = False
+    # Also hide it from refraction. Hiding it from the camera alone still left
+    # it visible *through* the glass, which put a grey slab inside the jar and
+    # the bottle. With this off, the card's own colour shows through them.
+    sweep.visible_transmission = False
     for p in sweep.data.polygons:
         p.use_smooth = True
 
@@ -522,7 +529,7 @@ def build_coaster():
         for p in st.data.polygons:
             p.use_smooth = True
         st.data.materials.append(sm)
-    return dict(height=1.52, focus=2.30, lens=80, fstop=7.0, distance=1.72, pitch=46)
+    return dict(height=2.32, focus=3.45, lens=80, fstop=7.0, distance=2.64, pitch=46)
 
 
 def build_map():
@@ -577,7 +584,7 @@ def build_map():
         ln.scale = (0.60, 0.004, 1)
         ln.data.materials.append(nm)
         conform(ln, paper)
-    return dict(height=1.30, focus=1.95, lens=78, fstop=7.0, distance=1.45, pitch=52)
+    return dict(height=3.24, focus=4.04, lens=78, fstop=7.0, distance=2.45, pitch=38)
 
 
 BUILDERS = {

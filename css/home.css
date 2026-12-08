@@ -424,12 +424,12 @@
 .bx-card .bx-cat { display: none; }
 .bx-card .bx-name,
 .bx-card .bx-maker {
-  position: absolute; left: 14px; right: 14px;
+  position: absolute; left: 11px; right: 11px;
   margin: 0; text-align: left;
 }
 .bx-card .bx-name {
-  bottom: 30px; font-size: .92rem; line-height: 1.15; min-height: 0;
-  text-wrap: balance;
+  bottom: 29px; font-size: .86rem; line-height: 1.16; min-height: 0;
+  text-wrap: balance; hyphens: none;
 }
 .bx-card .bx-maker { bottom: 12px; font-size: .76rem; }
 

@@ -2,7 +2,7 @@
 import sys, pathlib, html as H
 
 OUT = pathlib.Path(sys.argv[1])
-VER = "65"  # bump to make browsers reload css/js
+VER = "68"  # bump to make browsers reload css/js
 
 # ------------------------------------------------------------------ helpers
 PIN = ('<svg class="wm-o" viewBox="0 0 50 64" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" '
@@ -353,12 +353,12 @@ ITEM_SVG = {
 }
 
 BOX_ITEMS = [
- ("praline", "Benne praline jar", "Tybee Sugarworks", "Sweets"),
+ ("praline", "Benne pralines", "Tybee Sugarworks", "Sweets"),
  ("candle", "Saltmarsh candle", "Broughton Candle Co.", "Home"),
- ("sauce", "Pepper sauce, small batch", "Ogeechee Pepper Co.", "Pantry"),
+ ("sauce", "Pepper sauce", "Ogeechee Pepper Co.", "Pantry"),
  ("grits", "Stone-ground grits", "Red Mill Stoneground", "Pantry"),
  ("coaster", "Sweetgrass coaster", "Harbor Light Weavers", "Craft"),
- ("map", "Walking map of the squares", "Drawn for Marlowby", "In every box"),
+ ("map", "Walking map", "Drawn for Marlowby", "In every box"),
 ]
 
 def box_item(i, key, name, maker, cat, h="h3", media="svg"):

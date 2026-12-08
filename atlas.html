@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atlas · Marlowby</title>
+  <meta name="description" content="An experimental 3D way to look at one Marlowby box: six Savannah makers as six shopfronts on a block at dusk.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#2E211C">
+  <link rel="icon" href="img/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/fonts/fonts.css">
+  <link rel="stylesheet" href="css/atlas.css">
+</head>
+<body>
+<a class="skip" href="#listing">Skip to the written list</a>
+
+<main class="atlas" data-atlas>
+  <canvas aria-hidden="true"></canvas>
+
+  <!-- Flat chrome over the scene. Everything here is 2D; the canvas never
+       draws UI, so text stays selectable and sharp at any zoom. -->
+  <header class="at-top">
+    <div class="at-left">
+      <button class="at-round" type="button" data-atlas-back aria-label="Back to the whole block">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5M11 6l-6 6 6 6"/>
+        </svg>
+      </button>
+      <div class="at-brand">
+        <span class="at-wordmark">Marlowby</span>
+        <span class="at-crumb">Atlas · experimental</span>
+      </div>
+    </div>
+    <a class="at-pill" href="index.html">
+      <span class="at-pill-n">06</span> makers
+    </a>
+  </header>
+
+  <!-- The centre caption. Mirrors the reference: a wide-tracked label, a large
+       display line, then one quiet line of detail. -->
+  <div class="at-caption">
+    <p class="at-label" data-atlas-label>Box No. 01 · Savannah</p>
+    <h1 class="at-title" data-atlas-title>Six makers, one block</h1>
+    <p class="at-sub" data-atlas-sub>Hover a shopfront, or press a number.</p>
+  </div>
+
+  <nav class="at-steps" aria-label="Move between makers">
+    <button class="at-round sm" type="button" data-atlas-prev aria-label="Previous maker">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor"
+           stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M15 6l-6 6 6 6"/>
+      </svg>
+    </button>
+    <p class="at-hint" data-atlas-hint>Arrow keys · <kbd>S</kbd> for street level · <kbd>Esc</kbd> for the block</p>
+    <button class="at-round sm" type="button" data-atlas-next aria-label="Next maker">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor"
+           stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 6l6 6-6 6"/>
+      </svg>
+    </button>
+  </nav>
+
+  <!-- Follows the cursor. Hidden until something is under it. -->
+  <div class="at-tip" data-atlas-tip hidden>
+    <p class="at-tip-label" data-tip-label></p>
+    <p class="at-tip-name" data-tip-name></p>
+    <p class="at-tip-state"><span class="dot" aria-hidden="true"></span><span data-tip-state></span></p>
+  </div>
+
+  <p class="sr-only" aria-live="polite" data-atlas-live></p>
+
+  <!-- Shown only if the scene cannot run. -->
+  <div class="at-fallback">
+    <p>This page needs WebGL to draw the block. The same six makers are listed below.</p>
+  </div>
+</main>
+
+<!-- The real content, always in the page. The 3D view is a way of looking at
+     this list, never a replacement for it. -->
+<section class="listing" id="listing">
+  <div class="wrap">
+    <p class="l-label">Box No. 01 · Savannah, Georgia</p>
+    <h2>What is in the box</h2>
+    <ol class="l-list">
+      <li><strong>Benne pralines</strong><span>Tybee Sugarworks · Confectioner</span></li>
+      <li><strong>Saltmarsh candle</strong><span>Broughton Candle Co. · Chandler</span></li>
+      <li><strong>Pepper sauce</strong><span>Ogeechee Pepper Co. · Small-batch kitchen</span></li>
+      <li><strong>Stone-ground grits</strong><span>Red Mill Stoneground · Stone mill</span></li>
+      <li><strong>Sweetgrass coaster</strong><span>Harbor Light Weavers · Basket weaver</span></li>
+      <li><strong>Walking map</strong><span>Drawn for Marlowby · Cartographer</span></li>
+    </ol>
+    <p class="l-note">
+      This is an experiment, not the live site. Makers and products shown are illustrative
+      for a concept site. <a href="index.html">Back to Marlowby</a>.
+    </p>
+  </div>
+</section>
+
+<script defer src="vendor/js/three.min.js"></script>
+<script defer src="js/atlas.js"></script>
+</body>
+</html>

@@ -1632,7 +1632,13 @@ _today = __import__("datetime").date.today().isoformat()
         {"src": "img/mark.svg", "sizes": "any", "type": "image/svg+xml"}]}, indent=2))
 
 _assets = set()
+# atlas.html is a hand-written experiment, not a generated page. It is noindex
+# and standalone, so it stays out of the offline precache: an experiment should
+# not change what the real site stores on a visitor's device.
+_EXPERIMENTS = {"atlas.html"}
 for _p in sorted(OUT.glob("*.html")):
+    if _p.name in _EXPERIMENTS:
+        continue
     _assets.add(_p.name)
     for _ref in _re.findall(r'(?:src|href)="([^"#:]+)"', _p.read_text()):
         if not _ref.startswith(("mailto", "tel", "//")) and not _ref.endswith(".html"):

@@ -1,0 +1,306 @@
+/* Marlowby Atlas — chrome for the experimental 3D block.
+ *
+ * Deliberately not the main site's stylesheet. The scene supplies the colour
+ * and the depth, so everything here is flat, light and gets out of the way:
+ * white type, soft dark pills, one amber accent that only appears on the
+ * active stop. */
+
+:root {
+  --ink: #FFFFFF;
+  --ink-soft: rgba(255, 255, 255, 0.72);
+  --ink-faint: rgba(255, 255, 255, 0.46);
+  --scrim: rgba(24, 16, 13, 0.46);
+  --scrim-strong: rgba(24, 16, 13, 0.72);
+  --amber: #F7B731;
+  --dusk: #2E211C;
+  --r-pill: 999px;
+  --r-card: 14px;
+  --ease: cubic-bezier(0.22, 0.61, 0.26, 1);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--dusk);
+  color: var(--ink);
+  font-family: 'Figtree', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.skip {
+  position: absolute; left: 12px; top: -48px; z-index: 40;
+  background: #fff; color: #14234F; padding: 10px 16px; border-radius: 8px;
+  font-weight: 700; text-decoration: none;
+}
+.skip:focus { top: 12px; }
+
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ---------- stage ---------- */
+.atlas {
+  position: relative;
+  height: 100svh;
+  min-height: 520px;
+  overflow: hidden;
+  background: var(--dusk);
+}
+.atlas canvas {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  display: block;
+  opacity: 0;
+  transition: opacity 900ms var(--ease);
+}
+.atlas[data-ready] canvas { opacity: 1; }
+
+/* A soft vignette top and bottom so white type always has something to sit on,
+   whatever the camera is looking at. */
+.atlas::after {
+  content: '';
+  position: absolute; inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, rgba(20,13,11,.62), rgba(20,13,11,0) 26%),
+    linear-gradient(to top, rgba(20,13,11,.72), rgba(20,13,11,0) 34%);
+}
+
+/* ---------- top bar ---------- */
+.at-top {
+  position: absolute; inset: 14px 16px auto 16px;
+  z-index: 10;
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+}
+.at-left { display: flex; align-items: center; gap: 13px; }
+
+.at-round {
+  width: 46px; height: 46px;
+  display: grid; place-items: center;
+  border: 0; border-radius: 50%;
+  background: var(--scrim-strong);
+  color: var(--ink);
+  cursor: pointer;
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+  transition: background 160ms var(--ease), transform 160ms var(--ease);
+}
+.at-round:hover { background: rgba(38, 25, 20, 0.88); }
+.at-round:active { transform: scale(0.94); }
+.at-round.sm { width: 38px; height: 38px; }
+
+.at-brand { display: grid; line-height: 1.15; }
+.at-wordmark {
+  font-family: 'Nunito', 'Figtree', sans-serif;
+  font-weight: 900; font-size: 1.22rem; letter-spacing: -0.02em;
+}
+.at-crumb {
+  font-size: 0.72rem; color: var(--ink-faint);
+  letter-spacing: 0.06em; text-transform: uppercase;
+}
+
+.at-pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 44px; padding: 0 19px;
+  border-radius: var(--r-pill);
+  background: var(--scrim-strong);
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+  color: var(--ink); text-decoration: none;
+  font-size: 0.88rem;
+  transition: background 160ms var(--ease);
+}
+.at-pill:hover { background: rgba(38, 25, 20, 0.88); }
+.at-pill-n {
+  font-family: 'DM Mono', ui-monospace, monospace;
+  font-size: 1.04rem; font-weight: 500;
+}
+
+/* ---------- centre caption ---------- */
+/* A soft pool of shade behind the centre caption. Without it the display line
+   sits on lit shopfronts and loses its edges. */
+.at-caption::before {
+  content: '';
+  position: absolute; left: 50%; top: 50%;
+  width: 150%; height: 340%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(ellipse at center, rgba(18,11,9,.62) 0%, rgba(18,11,9,.34) 42%, rgba(18,11,9,0) 72%);
+  pointer-events: none;
+  z-index: -1;
+}
+.at-caption {
+  position: absolute; left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 8;
+  width: min(760px, calc(100% - 48px));
+  text-align: center;
+  pointer-events: none;
+  text-shadow: 0 2px 26px rgba(20, 12, 9, 0.55);
+}
+.at-label {
+  margin: 0 0 10px;
+  font-size: 0.74rem; font-weight: 600;
+  letter-spacing: 0.26em; text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.at-title {
+  margin: 0;
+  font-family: 'Nunito', 'Figtree', sans-serif;
+  font-weight: 900;
+  font-size: clamp(2.3rem, 6.4vw, 4.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.at-sub {
+  margin: 14px 0 0;
+  font-size: 1rem;
+  color: var(--ink-soft);
+  text-wrap: balance;
+}
+
+/* At street level the caption would cover the view, so it steps aside and
+   shrinks rather than disappearing. */
+.atlas[data-mode="street"] .at-caption {
+  top: auto; bottom: 108px; left: 32px;
+  transform: none; text-align: left; width: min(420px, calc(100% - 64px));
+}
+.atlas[data-mode="street"] .at-title { font-size: clamp(1.7rem, 3.4vw, 2.5rem); }
+
+/* Maker names run long ("Broughton Candle Co."), so the zone heading sits a
+   step down the scale from the block title. */
+.atlas[data-mode="zone"] .at-title { font-size: clamp(1.9rem, 4.6vw, 3.4rem); }
+
+/* ---------- step controls ---------- */
+.at-steps {
+  position: absolute; left: 50%; bottom: 26px;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex; align-items: center; gap: 14px;
+}
+.at-hint {
+  margin: 0;
+  font-size: 0.76rem;
+  color: var(--ink-faint);
+  white-space: nowrap;
+}
+.at-hint kbd {
+  font-family: 'DM Mono', ui-monospace, monospace;
+  font-size: 0.72rem;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+  padding: 1px 5px;
+}
+
+/* ---------- hover tooltip ---------- */
+/* Script positions the wrapper at the cursor; the card is offset from that
+   point so it never sits under the pointer itself. */
+.at-tip {
+  position: absolute; left: 0; top: 0;
+  z-index: 12;
+  pointer-events: none;
+  will-change: transform;
+  margin: 16px 0 0 18px;
+  padding: 13px 17px 14px;
+  background: rgba(246, 241, 234, 0.95);
+  border-radius: var(--r-card);
+  box-shadow: 0 2px 6px rgba(18, 10, 7, .2), 0 16px 40px rgba(18, 10, 7, .3);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.at-tip[hidden] { display: none; }
+
+.at-tip-label {
+  margin: 0 0 3px;
+  font-size: 0.64rem; font-weight: 600;
+  letter-spacing: 0.17em; text-transform: uppercase;
+  color: rgba(40, 26, 20, 0.62);
+}
+.at-tip-name {
+  margin: 0 0 4px;
+  font-family: 'Nunito', 'Figtree', sans-serif;
+  font-weight: 800; font-size: 1.02rem;
+  letter-spacing: -0.015em;
+  color: #231713;
+  white-space: nowrap;
+}
+.at-tip-state {
+  margin: 0;
+  display: flex; align-items: center; gap: 7px;
+  font-size: 0.83rem; color: rgba(40, 26, 20, 0.74);
+  white-space: nowrap;
+}
+.at-tip-state .dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: #C9752F;
+  flex-shrink: 0;
+}
+
+/* ---------- fallback ---------- */
+.at-fallback { display: none; }
+.atlas[data-atlas-failed] canvas,
+.atlas[data-atlas-failed] .at-caption,
+.atlas[data-atlas-failed] .at-steps { display: none; }
+.atlas[data-atlas-failed] .at-fallback {
+  display: grid; place-items: center;
+  position: absolute; inset: 0;
+  padding: 32px; text-align: center;
+  color: var(--ink-soft);
+}
+
+/* ---------- the written list ---------- */
+.listing {
+  background: #FBF7F1;
+  color: #231713;
+  padding: 84px 24px 96px;
+}
+.wrap { max-width: 760px; margin: 0 auto; }
+.l-label {
+  margin: 0 0 10px;
+  font-family: 'DM Mono', ui-monospace, monospace;
+  font-size: 0.76rem; letter-spacing: 0.1em; text-transform: uppercase;
+  color: #8A6A50;
+}
+.listing h2 {
+  margin: 0 0 30px;
+  font-family: 'Nunito', 'Figtree', sans-serif;
+  font-weight: 900; font-size: clamp(1.8rem, 4vw, 2.6rem);
+  letter-spacing: -0.03em;
+}
+.l-list { margin: 0; padding: 0; list-style: none; counter-reset: m; }
+.l-list li {
+  counter-increment: m;
+  display: grid; grid-template-columns: 3rem 1fr; gap: 4px 16px;
+  padding: 16px 0; border-top: 1px solid rgba(35, 23, 19, 0.12);
+}
+.l-list li::before {
+  content: counter(m, decimal-leading-zero);
+  grid-row: 1 / span 2;
+  font-family: 'DM Mono', ui-monospace, monospace;
+  font-size: 0.9rem; color: #B08A63; padding-top: 2px;
+}
+.l-list strong { font-size: 1.06rem; }
+.l-list span { color: rgba(35, 23, 19, 0.64); font-size: 0.92rem; }
+.l-note {
+  margin: 34px 0 0; font-size: 0.88rem; color: rgba(35, 23, 19, 0.6);
+}
+.l-note a { color: #3560BA; }
+
+@media (max-width: 720px) {
+  .at-caption { width: calc(100% - 36px); }
+  .at-hint { display: none; }
+  .at-crumb { display: none; }
+  .atlas[data-mode="street"] .at-caption { left: 18px; bottom: 92px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atlas canvas { transition: none; }
+  .at-round, .at-pill { transition: none; }
+}
